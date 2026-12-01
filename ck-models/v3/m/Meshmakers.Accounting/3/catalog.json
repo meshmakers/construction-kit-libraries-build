@@ -2,7 +2,7 @@
   "version": "1.0",
   "modelId": "Meshmakers.Accounting",
   "majorVersion": 3,
-  "latestVersion": "3.24.0",
+  "latestVersion": "3.25.0",
   "description": null,
   "versions": [
     {
@@ -96,6 +96,12 @@
       "publishedAt": "2026-11-30T08:04:06.3182804Z"
     },
     {
+      "version": "3.25.0",
+      "fileName": "ck-meshmakers.accounting-3.25.0.json",
+      "filePath": "ck-models/v3/m/Meshmakers.Accounting/3/ck-meshmakers.accounting-3.25.0.json",
+      "publishedAt": "2026-12-01T21:47:30.3841587Z"
+    },
+    {
       "version": "3.7.0",
       "fileName": "ck-meshmakers.accounting-3.7.0.json",
       "filePath": "ck-models/v3/m/Meshmakers.Accounting/3/ck-meshmakers.accounting-3.7.0.json",
@@ -114,5 +120,5 @@
       "publishedAt": "2026-10-25T07:28:55.323091Z"
     }
   ],
-  "updatedAt": "2026-11-30T08:04:06.3188665Z"
+  "updatedAt": "2026-12-01T21:47:30.3846749Z"
 }
