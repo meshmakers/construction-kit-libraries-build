@@ -2,7 +2,7 @@
   "version": "1.0",
   "modelId": "System.Identity",
   "majorVersion": 3,
-  "latestVersion": "3.9.1",
+  "latestVersion": "3.10.0",
   "description": null,
   "versions": [
     {
@@ -28,6 +28,12 @@
       "fileName": "ck-system.identity-3.1.1.json",
       "filePath": "ck-models/v3/s/System.Identity/3/ck-system.identity-3.1.1.json",
       "publishedAt": "2026-11-06T05:17:13.4336354Z"
+    },
+    {
+      "version": "3.10.0",
+      "fileName": "ck-system.identity-3.10.0.json",
+      "filePath": "ck-models/v3/s/System.Identity/3/ck-system.identity-3.10.0.json",
+      "publishedAt": "2026-12-03T12:18:25.6201356Z"
     },
     {
       "version": "3.2.0",
@@ -84,5 +90,5 @@
       "publishedAt": "2026-12-01T18:25:46.6367374Z"
     }
   ],
-  "updatedAt": "2026-12-01T18:25:46.6371295Z"
+  "updatedAt": "2026-12-03T12:18:25.6205777Z"
 }
