@@ -2,9 +2,15 @@
   "version": "1.0",
   "modelId": "System.Bot",
   "majorVersion": 3,
-  "latestVersion": "3.9.0",
+  "latestVersion": "3.10.0",
   "description": null,
   "versions": [
+    {
+      "version": "3.10.0",
+      "fileName": "ck-system.bot-3.10.0.json",
+      "filePath": "ck-models/v3/s/System.Bot/3/ck-system.bot-3.10.0.json",
+      "publishedAt": "2026-12-13T22:22:04.2222823Z"
+    },
     {
       "version": "3.5.0",
       "fileName": "ck-system.bot-3.5.0.json",
@@ -36,5 +42,5 @@
       "publishedAt": "2026-11-17T22:17:01.2150334Z"
     }
   ],
-  "updatedAt": "2026-11-17T22:17:01.2158237Z"
+  "updatedAt": "2026-12-13T22:22:04.2228281Z"
 }
