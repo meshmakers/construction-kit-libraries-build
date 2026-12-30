@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "modelId": "Till.Receipts",
+  "majorVersions": [
+    {
+      "majorVersion": 0,
+      "catalogPath": "ck-models/v3/t/Till.Receipts/0/catalog.json"
+    }
+  ],
+  "updatedAt": "2026-12-30T14:47:14.2588676Z"
+}
