@@ -1,0 +1,793 @@
+{
+  "$schema": "https://schemas.meshmakers.cloud/construction-kit-compiled.schema.json",
+  "dependencies": [
+    "System-2.11.0"
+  ],
+  "dependencyRanges": [
+    {
+      "range": "System-[2.5,3.0)",
+      "floor": "2.5.0",
+      "usedSurface": [
+        "System@2/Configuration-1",
+        "System@2/Entity-1"
+      ],
+      "usedSurfaceHash": "sha256:f77a3ddc3768fdbadc4c47bc4b8dcb9163314710dde096a76f2a2d0e98cbf8ed"
+    }
+  ],
+  "minEngineVersion": "3.5.71",
+  "types": [
+    {
+      "isCollectionRoot": true,
+      "typeId": "CatalogueRecord-1",
+      "derivedFromCkTypeId": "System@2/Entity-1",
+      "isFinal": false,
+      "isAbstract": false,
+      "enableChangeStreamPreAndPostImages": false,
+      "description": "One catalogue record of a site (switch step 4, AB#11576), stored once per site, kind and id (well-known name \u0022\u003Csite id\u003E:\u003Ckind\u003E:\u003Cid\u003E\u0022). The kind \u0022manifest\u0022 (id = site id) holds the counts per kind of the last complete export, so a till adapter can tell a complete catalogue from a partial one. Draft until AB#10371 decides the central catalogue item type.",
+      "attributes": [
+        {
+          "id": "Till.Receipts-0.8.0/SiteId-1",
+          "name": "SiteId",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/RecordKind-1",
+          "name": "RecordKind",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/RecordId-1",
+          "name": "RecordId",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/RecordContent-1",
+          "name": "RecordContent",
+          "isOptional": false
+        }
+      ]
+    },
+    {
+      "isCollectionRoot": true,
+      "typeId": "ReceiptConflict-1",
+      "derivedFromCkTypeId": "System@2/Entity-1",
+      "isFinal": false,
+      "isAbstract": false,
+      "enableChangeStreamPreAndPostImages": false,
+      "description": "An upload whose key is already stored with other content. The stored ReceiptEvent is never overwritten; the rejected content is kept here, once per key and content, so a query per site finds it.",
+      "attributes": [
+        {
+          "id": "Till.Receipts-0.8.0/EventKey-1",
+          "name": "EventKey",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/SiteId-1",
+          "name": "SiteId",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/ReceiptId-1",
+          "name": "ReceiptId",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/EventKind-1",
+          "name": "EventKind",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/EventContent-1",
+          "name": "EventContent",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/ContentHash-1",
+          "name": "ContentHash",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/EdgeCreatedAt-1",
+          "name": "EdgeCreatedAt",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "isCollectionRoot": true,
+      "typeId": "ReceiptEvent-1",
+      "derivedFromCkTypeId": "System@2/Entity-1",
+      "isFinal": false,
+      "isAbstract": false,
+      "enableChangeStreamPreAndPostImages": false,
+      "description": "One event of a till, stored once per receipt id and kind (upsert by the well-known name = event key).",
+      "attributes": [
+        {
+          "id": "Till.Receipts-0.8.0/EventKey-1",
+          "name": "EventKey",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/SiteId-1",
+          "name": "SiteId",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/ReceiptId-1",
+          "name": "ReceiptId",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/EventKind-1",
+          "name": "EventKind",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/RegisterId-1",
+          "name": "RegisterId",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/EventSequence-1",
+          "name": "EventSequence",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/EventContent-1",
+          "name": "EventContent",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/EdgeCreatedAt-1",
+          "name": "EdgeCreatedAt",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/TotalCents-1",
+          "name": "TotalCents",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "isCollectionRoot": false,
+      "typeId": "SaleBridgeSettings-1",
+      "derivedFromCkTypeId": "System@2/Configuration-1",
+      "isFinal": false,
+      "isAbstract": false,
+      "enableChangeStreamPreAndPostImages": false,
+      "description": "Settings of the bridge pipeline (lab configuration, AB#11689) - the attempts cap and the mapping of a SaleHandover to the partner\u0027s order format (listed sites with their location id, payment method names, field names, constants, request path). Linked to the bridge pipeline with System.Communication/Uses.",
+      "attributes": [
+        {
+          "id": "Till.Receipts-0.8.0/MaxAttempts-1",
+          "name": "MaxAttempts",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/OrderMapping-1",
+          "name": "OrderMapping",
+          "isOptional": false
+        }
+      ]
+    },
+    {
+      "isCollectionRoot": true,
+      "typeId": "SaleHandover-1",
+      "derivedFromCkTypeId": "System@2/Entity-1",
+      "isFinal": false,
+      "isAbstract": false,
+      "enableChangeStreamPreAndPostImages": false,
+      "description": "The hand-over of one sale to the partner\u0027s centre (S1 direct sale, AB#11689), one entity per site and order id (well-known name = \u0022\u003Csite id\u003E:\u003Corder id\u003E\u0022, AB#11740; before 0.6.0 the order id alone), created by receipts-in from the stored receipt and completed with its signature from the fiscal-result event. The bridge pipeline delivers it; its state is visible per site by query. Draft until AB#10371 decides the central receipt type; field shape follows its receipt, payment and tax breakdown (money as Double in euro).",
+      "attributes": [
+        {
+          "id": "Till.Receipts-0.8.0/OrderId-1",
+          "name": "OrderId",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/OrderNumber-1",
+          "name": "OrderNumber",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/SiteId-1",
+          "name": "SiteId",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/RegisterId-1",
+          "name": "RegisterId",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/SoldAt-1",
+          "name": "SoldAt",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/Currency-1",
+          "name": "Currency",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/PaymentMethod-1",
+          "name": "PaymentMethod",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/TotalGross-1",
+          "name": "TotalGross",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/TotalNet-1",
+          "name": "TotalNet",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/TotalTax-1",
+          "name": "TotalTax",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/SaleLines-1",
+          "name": "Lines",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/SaleTaxes-1",
+          "name": "Taxes",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/SalePayments-1",
+          "name": "Payments",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/SignatureState-1",
+          "name": "SignatureState",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/ReceiptIdentification-1",
+          "name": "ReceiptIdentification",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/CashBoxIdentification-1",
+          "name": "CashBoxIdentification",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/SignatureText-1",
+          "name": "SignatureText",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/SignatureQrData-1",
+          "name": "SignatureQrData",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/SignedAt-1",
+          "name": "SignedAt",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/HandoverState-1",
+          "name": "HandoverState",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/Attempts-1",
+          "name": "Attempts",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/LastError-1",
+          "name": "LastError",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/LastAttemptAt-1",
+          "name": "LastAttemptAt",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "isCollectionRoot": true,
+      "typeId": "TillSite-1",
+      "derivedFromCkTypeId": "System@2/Entity-1",
+      "isFinal": false,
+      "isAbstract": false,
+      "enableChangeStreamPreAndPostImages": false,
+      "description": "One shop of the tenant (AB#11740, several shops per tenant), the centre\u0027s register of shops. Well-known name = site id. Written by till-sites add, never by the blueprint seed; its settings are TenantOwned, so neither a blueprint update nor a repeated till-sites add resets them. receipts-in binds an upload to the shop\u0027s client, the bridge reads the shop\u0027s location from here.",
+      "attributes": [
+        {
+          "id": "Till.Receipts-0.8.0/SiteId-1",
+          "name": "SiteId",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/UploadClientId-1",
+          "name": "UploadClientId",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/LocationId-1",
+          "name": "LocationId",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/OrderNumberPrefix-1",
+          "name": "OrderNumberPrefix",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/TemplateVersion-1",
+          "name": "TemplateVersion",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/RtIdScheme-1",
+          "name": "RtIdScheme",
+          "isOptional": true
+        }
+      ]
+    }
+  ],
+  "associationRoles": [],
+  "attributes": [
+    {
+      "id": "ArticleId-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "The partner\u0027s article id of a line (product id in the partner\u0027s catalogue)."
+    },
+    {
+      "id": "Attempts-1",
+      "valueType": "Int",
+      "isRuntimeState": false,
+      "description": "Number of POSTs to the centre, raised before each POST."
+    },
+    {
+      "id": "CashBoxIdentification-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Cash register id of the signature (ftCashBoxIdentification)."
+    },
+    {
+      "id": "ContentHash-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "SHA-256 (hex) of the rejected content; with the event key it is the conflict\u0027s well-known name, so a repeated upload of the same content records one conflict."
+    },
+    {
+      "id": "Currency-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Currency of all amounts of the sale (ISO 4217, \u0022EUR\u0022)."
+    },
+    {
+      "id": "EdgeCreatedAt-1",
+      "valueType": "DateTime",
+      "isRuntimeState": false,
+      "description": "Time the till wrote the event to its outbox (point in time; DateTime since 0.7.0, AB#11740)."
+    },
+    {
+      "id": "EventContent-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "The event as the till stored it, JSON text, unchanged."
+    },
+    {
+      "id": "EventKey-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Key of the event, \u0022\u003Csite id\u003E:\u003Creceipt id\u003E:\u003Ckind\u003E\u0022; also the entity\u0027s well-known name, so a second upload finds it."
+    },
+    {
+      "id": "EventKind-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Kind of the event, \u0022receipt\u0022, \u0022fiscal-result\u0022 or \u0022needs-attention\u0022."
+    },
+    {
+      "id": "EventSequence-1",
+      "valueType": "Int64",
+      "isRuntimeState": false,
+      "description": "Sequence of the receipt in the till\u0027s store."
+    },
+    {
+      "id": "HandoverState-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Delivery state - \u0022open\u0022 (waiting or retried), \u0022delivered\u0022 (the centre answered 2xx), \u0022needs-attention\u0022 (no 2xx after the attempts cap) or \u0022rejected\u0022 (the bridge cannot map it, e.g. a site that is not listed). Only \u0022open\u0022 is sent."
+    },
+    {
+      "id": "LastAttemptAt-1",
+      "valueType": "DateTime",
+      "isRuntimeState": false,
+      "description": "Time of the last attempt (point in time; DateTime since 0.7.0, AB#11740)."
+    },
+    {
+      "id": "LastError-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Why the last attempt did not deliver, or why the hand-over stopped (never a body or a key)."
+    },
+    {
+      "id": "LineBarcode-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Barcode the line was scanned with."
+    },
+    {
+      "id": "LineDescription-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Text of a line."
+    },
+    {
+      "id": "LineGross-1",
+      "valueType": "Double",
+      "isRuntimeState": false,
+      "description": "Gross amount in euro."
+    },
+    {
+      "id": "LineNet-1",
+      "valueType": "Double",
+      "isRuntimeState": false,
+      "description": "Net amount in euro."
+    },
+    {
+      "id": "LinePosition-1",
+      "valueType": "Int",
+      "isRuntimeState": false,
+      "description": "Position of a line on the receipt (1, 2, ...)."
+    },
+    {
+      "id": "LineQuantity-1",
+      "valueType": "Double",
+      "isRuntimeState": false,
+      "description": "Quantity of a line."
+    },
+    {
+      "id": "LineReturnable-1",
+      "valueType": "Boolean",
+      "isRuntimeState": false,
+      "description": "True for a returnable deposit line."
+    },
+    {
+      "id": "LineTax-1",
+      "valueType": "Double",
+      "isRuntimeState": false,
+      "description": "Tax amount in euro."
+    },
+    {
+      "id": "LineTaxRate-1",
+      "valueType": "Double",
+      "isRuntimeState": false,
+      "description": "Tax rate in percent."
+    },
+    {
+      "id": "LineUnitPrice-1",
+      "valueType": "Double",
+      "isRuntimeState": false,
+      "description": "Gross unit price of a line in euro."
+    },
+    {
+      "id": "LocationId-1",
+      "valueType": "String",
+      "ownership": "TenantOwned",
+      "isRuntimeState": true,
+      "description": "The partner\u0027s location id of the shop; the bridge sends the shop\u0027s sales to this location. Empty = the shop\u0027s sales are rejected by the bridge, for this shop only."
+    },
+    {
+      "id": "MaxAttempts-1",
+      "valueType": "Int",
+      "isRuntimeState": false,
+      "description": "Attempts cap of the bridge - after this many POSTs without a 2xx answer a SaleHandover goes to \u0022needs-attention\u0022."
+    },
+    {
+      "id": "OrderId-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Id of the sale, the box backend\u0027s order id (= receipt id); with the site id the well-known name of its SaleHandover (\u0022\u003Csite id\u003E:\u003Corder id\u003E\u0022), so a repeated receipt never creates a second one and two shops never share one."
+    },
+    {
+      "id": "OrderMapping-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Mapping of a SaleHandover to the partner\u0027s order body, JSON text (lab configuration, see docs/direct-sale.md)."
+    },
+    {
+      "id": "OrderNumber-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Order number the till UI sent as the receipt\u0027s reference; the centre needs it."
+    },
+    {
+      "id": "OrderNumberPrefix-1",
+      "valueType": "String",
+      "ownership": "TenantOwned",
+      "isRuntimeState": true,
+      "description": "Prefix of the shop\u0027s order numbers (for example \u0022S1-\u0022), so order numbers of different shops can be told apart in the centre."
+    },
+    {
+      "id": "PaymentAmount-1",
+      "valueType": "Double",
+      "isRuntimeState": false,
+      "description": "Amount of a payment in euro."
+    },
+    {
+      "id": "PaymentMethod-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Payment method as the till names it (\u0022cash\u0022, \u0022card\u0022, \u0022voucher\u0022, ...); the first payment for a SaleHandover."
+    },
+    {
+      "id": "PaymentTendered-1",
+      "valueType": "Double",
+      "isRuntimeState": false,
+      "description": "Amount tendered in cash, when it differs from the amount."
+    },
+    {
+      "id": "ReceiptId-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Stable id of the receipt at the till."
+    },
+    {
+      "id": "ReceiptIdentification-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Receipt number the signing service gave (ftReceiptIdentification)."
+    },
+    {
+      "id": "RecordContent-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "The record as the partner\u0027s centre answers it in its full catalogue, JSON text, unchanged (the manifest holds \u0022location_id\u0022 and \u0022counts\u0022)."
+    },
+    {
+      "id": "RecordId-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Id of the record within its kind (a product location is \u0022\u003Cproduct id\u003E:\u003Clocation id\u003E\u0022; the manifest\u0027s id is the site id)."
+    },
+    {
+      "id": "RecordKind-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Kind of a catalogue record, \u0022tax_rate\u0022, \u0022category\u0022, \u0022product\u0022, \u0022product_location\u0022, \u0022product_barcode\u0022 or \u0022manifest\u0022."
+    },
+    {
+      "id": "RegisterId-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Register of the till that made the receipt."
+    },
+    {
+      "id": "RtIdScheme-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "How till-sites names the rtIds of the shop\u0027s site part. \u0022derived\u0022 (a new shop) = prefix a117 plus a hash of site id and template rtId; \u0022template\u0022 (a shop adopted with till-sites add --adopt, the single shop of TillCardSale 0.2.0) = the template\u0027s own rtIds. till-sites update keeps the scheme."
+    },
+    {
+      "id": "SaleLines-1",
+      "valueType": "RecordArray",
+      "valueCkRecordId": "Till.Receipts-0.8.0/SaleLine-1",
+      "isRuntimeState": false,
+      "description": "The lines of the sale."
+    },
+    {
+      "id": "SalePayments-1",
+      "valueType": "RecordArray",
+      "valueCkRecordId": "Till.Receipts-0.8.0/SalePayment-1",
+      "isRuntimeState": false,
+      "description": "The payments of the sale."
+    },
+    {
+      "id": "SaleTaxes-1",
+      "valueType": "RecordArray",
+      "valueCkRecordId": "Till.Receipts-0.8.0/SaleTax-1",
+      "isRuntimeState": false,
+      "description": "The tax breakdown of the sale, one entry per rate."
+    },
+    {
+      "id": "SignatureQrData-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "The machine-readable code of the signature (signature entry of format 3, printed as QR code)."
+    },
+    {
+      "id": "SignatureState-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Signing state of the sale - \u0022Pending\u0022 until the fiscal-result event arrives, then \u0022Signed\u0022 or \u0022SignatureUnitFailed\u0022. The bridge hands over only a sale that is not \u0022Pending\u0022."
+    },
+    {
+      "id": "SignatureText-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "The signature in text form (signature entry of format 1)."
+    },
+    {
+      "id": "SignedAt-1",
+      "valueType": "DateTime",
+      "isRuntimeState": false,
+      "description": "Time the signing service answered (point in time; DateTime since 0.7.0, AB#11740)."
+    },
+    {
+      "id": "SiteId-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Site of the till adapter that sent the event (self-declared by the site\u0027s configuration until the site identity of AB#11575)."
+    },
+    {
+      "id": "SoldAt-1",
+      "valueType": "DateTime",
+      "isRuntimeState": false,
+      "description": "Time of the sale (point in time; from the till\u0027s ISO 8601 text with offset, else the receipt moment). DateTime since 0.7.0 (AB#11740), so the instant survives the mesh adapter and the bridge sends it to the centre in UTC."
+    },
+    {
+      "id": "TemplateVersion-1",
+      "valueType": "String",
+      "isRuntimeState": false,
+      "description": "Version of the site template whose site part till-sites last wrote for the shop (till-sites list shows it)."
+    },
+    {
+      "id": "TotalCents-1",
+      "valueType": "Int64",
+      "isRuntimeState": false,
+      "description": "Gross total of a receipt in whole cents (negative for a storno), as the till computed it; set for kind \u0022receipt\u0022 only. Summed by the daily reconciliation (draft until AB#10371 decides the central receipt type)."
+    },
+    {
+      "id": "TotalGross-1",
+      "valueType": "Double",
+      "isRuntimeState": false,
+      "description": "Gross total of the sale in euro (Double, calculated in whole cents)."
+    },
+    {
+      "id": "TotalNet-1",
+      "valueType": "Double",
+      "isRuntimeState": false,
+      "description": "Net total of the sale in euro."
+    },
+    {
+      "id": "TotalTax-1",
+      "valueType": "Double",
+      "isRuntimeState": false,
+      "description": "Tax total of the sale in euro."
+    },
+    {
+      "id": "UploadClientId-1",
+      "valueType": "String",
+      "ownership": "TenantOwned",
+      "isRuntimeState": true,
+      "description": "Client id of the shop\u0027s own client-credentials client (till-site-\u003Csite id\u003E). receipts-in accepts an upload for this site only from this client (AB#11740, several shops per tenant)."
+    }
+  ],
+  "records": [
+    {
+      "recordId": "SaleLine-1",
+      "isFinal": false,
+      "isAbstract": false,
+      "description": "One line of a sale as the till adapter computed it (receipt.lines[] of the stored receipt).",
+      "attributes": [
+        {
+          "id": "Till.Receipts-0.8.0/LinePosition-1",
+          "name": "Position",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/ArticleId-1",
+          "name": "ArticleId",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/LineDescription-1",
+          "name": "Description",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/LineQuantity-1",
+          "name": "Quantity",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/LineUnitPrice-1",
+          "name": "UnitPrice",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/LineTaxRate-1",
+          "name": "TaxRate",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/LineGross-1",
+          "name": "Gross",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/LineTax-1",
+          "name": "Tax",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/LineNet-1",
+          "name": "Net",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/LineReturnable-1",
+          "name": "Returnable",
+          "isOptional": true
+        },
+        {
+          "id": "Till.Receipts-0.8.0/LineBarcode-1",
+          "name": "Barcode",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "recordId": "SalePayment-1",
+      "isFinal": false,
+      "isAbstract": false,
+      "description": "One payment of a sale (receipt.payments[]).",
+      "attributes": [
+        {
+          "id": "Till.Receipts-0.8.0/PaymentMethod-1",
+          "name": "Method",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/PaymentAmount-1",
+          "name": "Amount",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/PaymentTendered-1",
+          "name": "Tendered",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "recordId": "SaleTax-1",
+      "isFinal": false,
+      "isAbstract": false,
+      "description": "One entry of the tax breakdown of a sale (receipt.taxes[]).",
+      "attributes": [
+        {
+          "id": "Till.Receipts-0.8.0/LineTaxRate-1",
+          "name": "Rate",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/LineGross-1",
+          "name": "Gross",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/LineTax-1",
+          "name": "Tax",
+          "isOptional": false
+        },
+        {
+          "id": "Till.Receipts-0.8.0/LineNet-1",
+          "name": "Net",
+          "isOptional": false
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "modelId": "Till.Receipts-0.8.0",
+  "description": "Receipts model of the till (AB#10370, AB#10373, AB#11576, AB#11689, AB#11740; renamed from the spike model before its first publish, AB#11867; the central receipt type is still decided in AB#10371) - the events a till adapter uploads to the centre, one entity per site, receipt id and kind, and the conflicts of keys uploaded again with other content, the catalogue records of every site, the hand-over of every signed sale to the partner\u0027s centre with its typed sale fields and its delivery state, and the register of the shops of the tenant (TillSite); every point in time (SoldAt, SignedAt, LastAttemptAt, EdgeCreatedAt) is a DateTime. 0.8.0 is the first version under this name; its content is that of the former spike model 0.7.0."
+}
