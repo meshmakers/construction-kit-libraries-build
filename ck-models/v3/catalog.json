@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-10-28T06:59:36.547994Z",
+  "updatedAt": "2026-12-30T14:47:15.9177727Z",
   "models": [
     {
       "modelName": "Basic",
@@ -133,6 +133,10 @@
     {
       "modelName": "System.UI",
       "catalogPath": "ck-models/v3/s/System.UI/catalog.json"
+    },
+    {
+      "modelName": "Till.Receipts",
+      "catalogPath": "ck-models/v3/t/Till.Receipts/catalog.json"
     }
   ]
 }
