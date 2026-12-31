@@ -2,15 +2,21 @@
   "version": "1.0",
   "modelId": "Till.Receipts",
   "majorVersion": 0,
-  "latestVersion": "0.8.0",
-  "description": "Receipts model of the till (AB#10370, AB#10373, AB#11576, AB#11689, AB#11740; renamed from the spike model before its first publish, AB#11867; the central receipt type is still decided in AB#10371) - the events a till adapter uploads to the centre, one entity per site, receipt id and kind, and the conflicts of keys uploaded again with other content, the catalogue records of every site, the hand-over of every signed sale to the partner\u0027s centre with its typed sale fields and its delivery state, and the register of the shops of the tenant (TillSite); every point in time (SoldAt, SignedAt, LastAttemptAt, EdgeCreatedAt) is a DateTime. 0.8.0 is the first version under this name; its content is that of the former spike model 0.7.0.",
+  "latestVersion": "0.9.0",
+  "description": "Receipts model of the till (AB#10370, AB#10373, AB#11576, AB#11689, AB#11740, AB#10375; renamed from the spike model before its first publish, AB#11867; the central receipt type is still decided in AB#10371) - the events a till adapter uploads to the centre, one entity per site, receipt id and kind, and the conflicts of keys uploaded again with other content, the catalogue records of every site, the hand-over of every signed sale to the partner\u0027s centre with its typed sale fields and its delivery state, and the register of the shops of the tenant (TillSite); every point in time (SoldAt, SignedAt, LastAttemptAt, EdgeCreatedAt) is a DateTime. 0.8.0 is the first version under this name; its content is that of the former spike model 0.7.0. 0.9.0 (AB#10375, additive) adds the signing configuration of a shop (FiskaltrustConfiguration, enums SigningMode and SimulationBehaviour, both access tokens Secret), the signing mode of a receipt event and a hand-over (SigningMode) and the modes the bridge hands over (SaleBridgeSettings.HandedOverModes).",
   "versions": [
     {
       "version": "0.8.0",
       "fileName": "ck-till.receipts-0.8.0.json",
       "filePath": "ck-models/v3/t/Till.Receipts/0/ck-till.receipts-0.8.0.json",
       "publishedAt": "2026-12-30T14:47:12.7763732Z"
+    },
+    {
+      "version": "0.9.0",
+      "fileName": "ck-till.receipts-0.9.0.json",
+      "filePath": "ck-models/v3/t/Till.Receipts/0/ck-till.receipts-0.9.0.json",
+      "publishedAt": "2026-12-31T13:32:01.9571166Z"
     }
   ],
-  "updatedAt": "2026-12-30T14:47:12.7767397Z"
+  "updatedAt": "2026-12-31T13:32:01.9580115Z"
 }
